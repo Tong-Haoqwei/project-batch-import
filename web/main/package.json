@@ -1,0 +1,19 @@
+{
+  "name": "project-batch-import-web-main",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@pc-nexus/bridge": "^1.0.0-rc.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "vite": "^8.0.12"
+  }
+}

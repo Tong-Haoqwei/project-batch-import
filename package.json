@@ -1,0 +1,20 @@
+{
+  "name": "project-batch-import",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build-web": "cd web/main && npm run build && cd ../settings && npm run build",
+    "build": "tsc && npm run build-web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@pc-nexus/core": "^1.0.0-rc.0",
+    "@pc-nexus/manifest": "^1.0.0-rc.0",
+    "@pc-nexus/network": "^1.0.0-rc.1",
+    "@pc-nexus/storage": "^1.0.0-rc.1"
+  }
+}

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=node_modules/@pc-nexus/manifest/schema/manifest.schema.json
+app:
+  version: 1.0.0
+  publisher:
+    name: PingCode 团队
+    email: support@pingcode.com
+    site: https://pingcode.com
+  links:
+    - title: 服务条款
+      url: https://pingcode.com/terms
+    - title: 隐私政策
+      url: https://pingcode.com/privacy
+  id: 0c830a20-a97b-4517-8347-79dc9a376da7
+
+# 入口一：主导航独立应用（左侧导航下方「项目批量导入」）
+# 入口二：应用详情导航中的设置页（「项目批量导入设置」，配置可用管理员）
+#
+# 数据链路：前端通过 @pc-nexus/bridge 的 api.invoke 以「当前登录用户身份」直接调用
+# 安装站点的 PingCode REST API（项目类型 / 工作项类型 / 成员 / 项目 / 阶段 / 写入），
+# 无需企业令牌、无需任何凭证配置；后端仅托管管理员白名单（KVS）。
+extensions:
+  - key: batch-import-hub
+    title: 项目批量导入
+    target: pcm:global:app:hub
+    resource: main
+    resolver:
+      function: resolver
+  - key: batch-import-settings
+    title: 项目批量导入设置
+    target: pcm:global:app:setting
+    resource: settings
+    resolver:
+      function: resolver
+    pages:
+      - key: admin-settings
+        title: 项目批量导入设置
+        resource: settings
+
+resources:
+  - key: main
+    path: web/main/dist
+  - key: settings
+    path: web/settings/dist
+
+functions:
+  - key: resolver
+    handler: index.resolver
+
+permissions:
+  scopes:
+    - pcp:storage:app
+    - pcp:read:account:personal
+    - pcp:read:global:team
+    - pcp:read:pjm:configuration
+    - pcp:read:pjm:project
+    - pcp:write:pjm:project
+    - pcp:read:pjm:workitem
+    - pcp:write:pjm:workitem
+  content:
+    styles:
+      - unsafe-inline

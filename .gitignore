@@ -1,0 +1,29 @@
+# 依赖
+node_modules/
+web/main/node_modules/
+web/settings/node_modules/
+
+# 构建产物
+dist/
+web/main/dist/
+web/settings/dist/
+.output/
+
+# 离线安装包（二进制产物，用 nexus packup 重新生成）
+*.npk
+
+# 日志与系统文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本地环境变量（当前版本不使用凭证，保留规则防止后续误提交）
+.env
+.env.*
+!.env.example
